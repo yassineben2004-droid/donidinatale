@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/copridivano-natalizio",
+      "destination": "/copridivano-natalizio.html"
+    },
+    {
+      "source": "/proiettore-ologrammi-natale",
+      "destination": "/proiettore-ologrammi-natale.html"
+    },
+    {
+      "source": "/diffusore-falo-natale",
+      "destination": "/diffusore-falo-natale.html"
+    },
+    {
+      "source": "/stampante-foto-smartphone",
+      "destination": "/stampante-foto-smartphone.html"
+    }
+  ]
+}
