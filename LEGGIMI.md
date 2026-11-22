@@ -58,7 +58,7 @@ CODICE_TEST            = un codice a piacere (per l'ordine di prova)
 ```
 
 4. Stripe → Sviluppatori → Webhook → aggiungi endpoint
-   `https://donidinatale.vercel.app/api/stripe-webhook`, evento `payment_intent.succeeded`.
+   `https://www.donidinatale.it/api/stripe-webhook`, evento `payment_intent.succeeded`.
    Ogni negozio ha il suo webhook: questo considera solo i pagamenti con descrizione "Doni di Natale…",
    quindi non tocca gli ordini di PijamaMania (e viceversa).
 5. La chiave pubblica `pk_live_` in `checkout.html` e `grazie.html` è già quella dell'account di PijamaMania.
@@ -66,5 +66,5 @@ CODICE_TEST            = un codice a piacere (per l'ordine di prova)
 6. Dominio: quando colleghi un dominio (es. donidinatale.it), cambia `SITO` in
    `strumenti/genera-pagine.js` e in `lib/ordini.js`, rilancia il generatore e fai push.
 
-Ordini in CSV: `https://donidinatale.vercel.app/api/ordini-csv?chiave=ORDINI_CHIAVE&giorni=30`
+Ordini in CSV: `https://www.donidinatale.it/api/ordini-csv?chiave=ORDINI_CHIAVE&giorni=30`
 Numero ordine: inizia con **DN-**. Sull'estratto conto il cliente vede `<prefisso account>* DONIDINATALE`.

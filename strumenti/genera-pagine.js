@@ -10,7 +10,7 @@ const path = require('path');
 const C = require('../catalogo.js');
 
 const RADICE = path.join(__dirname, '..');
-const SITO = 'https://donidinatale.vercel.app';   // ← cambialo quando colleghi il dominio
+const SITO = 'https://www.donidinatale.it';   // ← cambialo quando colleghi il dominio
 const EMAIL = 'donidinatale.it@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/donidinatale.it/';
 const fmt = c => (c / 100).toFixed(2).replace('.', ',') + ' €';

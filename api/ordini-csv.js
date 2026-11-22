@@ -1,7 +1,7 @@
 // Scarica gli ordini Doni di Natale in CSV (una riga per articolo), pronti per il fornitore.
 //
-//   https://donidinatale.vercel.app/api/ordini-csv?chiave=LA_TUA_CHIAVE            ultimi 7 giorni
-//   https://donidinatale.vercel.app/api/ordini-csv?chiave=LA_TUA_CHIAVE&giorni=30  ultimi 30 giorni
+//   https://www.donidinatale.it/api/ordini-csv?chiave=LA_TUA_CHIAVE            ultimi 7 giorni
+//   https://www.donidinatale.it/api/ordini-csv?chiave=LA_TUA_CHIAVE&giorni=30  ultimi 30 giorni
 //   ...&solo_nuovi=1   solo gli ordini non ancora mandati al fornitore
 //
 // Variabile su Vercel: ORDINI_CHIAVE (almeno 12 caratteri, inventala tu).
