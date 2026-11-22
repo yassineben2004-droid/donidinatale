@@ -11,7 +11,7 @@ const C = require('../catalogo.js');
 
 const RADICE = path.join(__dirname, '..');
 const SITO = 'https://www.donidinatale.it';   // ← cambialo quando colleghi il dominio
-const EMAIL = 'donidinatale.it@gmail.com';
+const EMAIL = 'info@donidinatale.it';
 const INSTAGRAM = 'https://www.instagram.com/donidinatale.it/';
 const fmt = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));

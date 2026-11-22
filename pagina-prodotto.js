@@ -88,7 +88,7 @@ function compra() {
 function alertCarrelloPieno() {
   const box = document.getElementById('cartCorpo');
   setTimeout(() => box && box.insertAdjacentHTML('afterbegin',
-    `<div class="cart-bundle">Puoi mettere al massimo ${C.maxPezzi} pezzi per ordine. Per ordini più grandi scrivici a donidinatale.it@gmail.com</div>`), 30);
+    `<div class="cart-bundle">Puoi mettere al massimo ${C.maxPezzi} pezzi per ordine. Per ordini più grandi scrivici a info@donidinatale.it</div>`), 30);
 }
 document.getElementById('compra').onclick = compra;
 document.getElementById('compra2').onclick = compra;
