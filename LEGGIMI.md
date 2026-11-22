@@ -48,7 +48,8 @@ Finché non li hai, il sito non dichiara nessuna di queste caratteristiche.
 
 ```
 STRIPE_SECRET_KEY      = sk_live_...   (stesso account Stripe di PijamaMania)
-GMAIL_USER             = donidinatale.it@gmail.com
+GMAIL_USER             = la Gmail che manda le email (anche quella di PijamaMania)
+EMAIL_MITTENTE         = facoltativo: alias mostrato ai clienti (es. info@donidinatale.it), da aggiungere in Gmail come "Invia messaggi come"
 GMAIL_APP_PASSWORD     = password per le app della Gmail
 STRIPE_WEBHOOK_SECRET  = whsec_...     (vedi punto 4)
 FORNITORE_EMAIL        = email del fornitore (facoltativo: se c'è, gli ordini partono da soli)
