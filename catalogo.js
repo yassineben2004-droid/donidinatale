@@ -44,6 +44,7 @@ const CATALOGO = {
       nome: 'Proiettore di Ologrammi Natalizi da Giardino',
       breve: 'Proiettore ologrammi',
       pagina: 'proiettore-ologrammi-natale.html',
+      nascosto: true,                // 22/11: nascosto in attesa di conferma dal fornitore (togli questa riga per rimetterlo)
       prezzo: 2990,
       emoji: '🎅',
       accento: '#c98a12',
@@ -85,6 +86,9 @@ const CATALOGO = {
 
 /* ---------- funzioni comuni (uguali per sito e server) ---------- */
 
+// prodotti in vendita (esclusi quelli con nascosto: true)
+CATALOGO.visibili = CATALOGO.ordine.filter(id => !CATALOGO.prodotti[id].nascosto);
+
 // percentuale di sconto per N pezzi
 CATALOGO.scontoPer = function (n) {
   let pct = 0;
@@ -97,7 +101,7 @@ CATALOGO.scontoPer = function (n) {
 // Restituisce null se qualcosa non torna (prodotto o opzione inesistente).
 CATALOGO.valuta = function (art) {
   const prod = art && CATALOGO.prodotti[art.p];
-  if (!prod) return null;
+  if (!prod || prod.nascosto) return null;   // prodotto nascosto = non ordinabile
   let prezzo = prod.prezzo;
   const parti = [];
   const scelte = {};

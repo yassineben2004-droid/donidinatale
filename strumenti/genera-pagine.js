@@ -281,7 +281,7 @@ ${tabella}
     <h2>Fai il pacco regalo: 2 pezzi -${S2}%, 3 o più -${S3}%</h2>
     ${ORNAMENTO}
     <div class="griglia">
-      ${C.ordine.filter(x => x !== id).map(x => card(x)).join('\n      ')}
+      ${C.visibili.filter(x => x !== id).map(x => card(x)).join('\n      ')}
     </div>
   </div>
 </section>
@@ -311,9 +311,9 @@ ${ANALYTICS}
 
 /* ---------- homepage / catalogo ---------- */
 function homepage() {
-  const min = Math.min(...C.ordine.map(id => C.prodotti[id].prezzo));
+  const min = Math.min(...C.visibili.map(id => C.prodotti[id].prezzo));
   const etichette = { copri: '🎄 SALOTTO', olo: '✨ GIARDINO', falo: '🔥 ATMOSFERA', stampa: '🎁 DA REGALARE' };
-  return `${head({ titolo: 'Doni di Natale — Decorazioni e idee regalo che fanno la magia del Natale', meta: `Copridivano natalizio con Babbo Natale, proiettore di ologrammi da giardino, diffusore falò e stampante fotografica. Spedizione gratuita in Italia, 2 pezzi -${S2}% e 3 o più -${S3}%.`, url: SITO + '/', og: 'img/anteprima.jpg', emoji: '🎄', tipo: 'website' })}
+  return `${head({ titolo: 'Doni di Natale — Decorazioni e idee regalo che fanno la magia del Natale', meta: `${C.visibili.map((id, i) => i ? C.prodotti[id].breve.toLowerCase() : C.prodotti[id].breve).join(', ')}: decorazioni e idee regalo di Natale. Spedizione gratuita in Italia, 2 pezzi -${S2}% e 3 o più -${S3}%.`, url: SITO + '/', og: 'img/anteprima.jpg', emoji: '🎄', tipo: 'website' })}
 <body>
 
 ${TOPBAR}
@@ -341,7 +341,7 @@ ${TOPBAR}
   <h2>I regali di quest'anno</h2>
   ${ORNAMENTO}
   <div class="griglia">
-    ${C.ordine.map(id => card(id, etichette[id])).join('\n    ')}
+    ${C.visibili.map(id => card(id, etichette[id])).join('\n    ')}
   </div>
 </section>
 
@@ -393,7 +393,7 @@ ${ANALYTICS}
 
 /* ---------- scrittura file ---------- */
 const scritti = [];
-for (const id of C.ordine) {
+for (const id of C.visibili) {
   const f = C.prodotti[id].pagina;
   fs.writeFileSync(path.join(RADICE, f), paginaProdotto(id));
   scritti.push(f);
@@ -402,7 +402,10 @@ fs.writeFileSync(path.join(RADICE, 'index.html'), homepage());
 scritti.push('index.html');
 
 // vercel.json: indirizzi senza ".html" per ogni pagina prodotto
-const vj = { rewrites: C.ordine.map(id => C.prodotti[id].pagina).map(f => ({ source: '/' + f.replace('.html', ''), destination: '/' + f })) };
+const vj = { rewrites: C.visibili.map(id => C.prodotti[id].pagina).map(f => ({ source: '/' + f.replace('.html', ''), destination: '/' + f })) };
+// le pagine dei prodotti nascosti rimandano alla home (il file resta, pronto da riattivare)
+const nascosti = C.ordine.filter(id => C.prodotti[id].nascosto).map(id => C.prodotti[id].pagina);
+if (nascosti.length) vj.redirects = nascosti.flatMap(f => ['/' + f, '/' + f.replace('.html', '')].map(source => ({ source, destination: '/', permanent: false })));
 fs.writeFileSync(path.join(RADICE, 'vercel.json'), JSON.stringify(vj, null, 2) + '\n');
 
 console.log('Pagine generate:\n  ' + scritti.join('\n  '));
