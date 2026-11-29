@@ -14,13 +14,16 @@ const SITO = 'https://www.donidinatale.it';   // ← cambialo quando colleghi il
 const EMAIL = 'info@donidinatale.it';
 const INSTAGRAM = 'https://www.instagram.com/donidinatale.it/';
 const fmt = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+const barr = p => p.prezzoPrima > p.prezzo ? `<s class="barrato">${fmt(p.prezzoPrima)}</s>` : '';
+// testi cambiati dalla dashboard Centrale (sovrascrivono quelli qui sotto)
+const MOD = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'testi-modificati.json'), 'utf8')); } catch (e) { return {}; } })();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 
 const S2 = C.sconti[2], S3 = C.sconti[3];
 
 // "da 34,90 €" se il prezzo cambia con le opzioni (es. misura del copridivano)
 const variabile = p => p.opzioni.some(o => o.valori.some(v => v.piu));
-const prezzoCard = p => (variabile(p) ? 'da ' : '') + fmt(p.prezzo);
+const prezzoCard = p => barr(p) + (variabile(p) ? 'da ' : '') + fmt(p.prezzo);
 
 /* ============================================================
    TESTI DELLE PAGINE (tono Doni di Natale: caldo, magico, concreto)
@@ -192,7 +195,7 @@ ${accento ? `<style>:root{--accento:${accento};--accento-chiaro:${chiaro(accento
 
 /* ---------- pagina prodotto ---------- */
 function paginaProdotto(id) {
-  const p = C.prodotti[id], t = T[id];
+  const p = C.prodotti[id], t = Object.assign({}, T[id], MOD[id] || {});
   const url = `${SITO}/${p.pagina}`;
   const faq = [...t.faq, ...FAQ_COMUNI];
   const opz = p.opzioni;
@@ -296,7 +299,7 @@ ${faq.map(([q, a], i) => `  <details${i ? '' : ' open'}><summary>${q}</summary><
 ${FOOTER}
 
 <div class="sticky" id="sticky">
-  <div class="p" id="prezzoSticky">${fmt(p.prezzo)}<small>1 ${p.unita[0]}</small></div>
+  <div class="p" id="prezzoSticky">${barr(p)}${fmt(p.prezzo)}<small>1 ${p.unita[0]}</small></div>
   <button class="cta" id="compra2" type="button">Aggiungi al carrello</button>
 </div>
 

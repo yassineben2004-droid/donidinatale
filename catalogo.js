@@ -3,6 +3,7 @@
    Lo usa il SERVER (api/create-payment-intent.js) per calcolare
    quanto paga davvero il cliente, e il SITO per mostrare i prezzi.
    Prezzi in CENTESIMI (3990 = 39,90 €).
+   prezzoPrima (facoltativo) = prezzo di confronto mostrato barrato.
 
    Per cambiare un prezzo: modifica qui, poi `node strumenti/genera-pagine.js`
    per rigenerare le pagine prodotto. Fine.
@@ -122,7 +123,9 @@ CATALOGO.totale = function (articoli) {
   const pieno = righe.reduce((s, r) => s + r.prezzo, 0);
   const pct = CATALOGO.scontoPer(righe.length);
   const importo = Math.round(pieno * (100 - pct) / 100);
-  return { righe, pieno, pct, importo, sconto: pieno - importo };
+  // prezzo di confronto (barrato): somma dei prezzoPrima, se più alti del prezzo
+  const confronto = righe.reduce((t, r) => { const pr = CATALOGO.prodotti[r.p]; return t + r.prezzo + (pr.prezzoPrima > pr.prezzo ? pr.prezzoPrima - pr.prezzo : 0); }, 0);
+  return { righe, pieno, pct, importo, sconto: pieno - importo, confronto };
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = CATALOGO;

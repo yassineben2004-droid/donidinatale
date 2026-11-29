@@ -223,3 +223,6 @@ footer a{display:inline-block;margin:0 16px 10px 0;color:#e7efe8}
 .ig a.bottone{display:inline-block;background:#fff;color:var(--rosso);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px}
 .countdown[hidden]{display:none}
 @media(max-width:520px){header img{height:23px}.nav-home{font-size:0}.nav-home::before{content:"←";font-size:20px}}
+
+/* prezzo di confronto (barrato) */
+.barrato{text-decoration:line-through;opacity:.5;font-weight:500;font-size:.72em;margin-right:6px;white-space:nowrap}
