@@ -17,9 +17,21 @@ const CATALOGO = {
   sconti: { 2: 10, 3: 15 },        // 2 pezzi -10%, 3 o più -15%
   maxPezzi: 10,                      // pezzi massimi per ordine
 
-  ordine: ['copri', 'olo', 'falo', 'stampa'],
+  ordine: ['ribelle', 'copri', 'olo', 'falo', 'stampa'],
 
   prodotti: {
+
+    ribelle: {
+      nome: 'Babbo Natale Ribelle Luminoso',
+      breve: 'Babbo Natale ribelle',
+      pagina: 'babbo-natale-ribelle.html',
+      prezzo: 2990,
+      emoji: '🎅',
+      accento: '#b3261e',
+      unita: ['Babbo Natale', 'Babbi Natale'],
+      foto: [1, 2].map(n => 'img/ribelle-' + n + '.jpg'),
+      opzioni: []
+    },
 
     copri: {
       nome: 'Copridivano Trapuntato di Babbo Natale',

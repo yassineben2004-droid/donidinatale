@@ -32,6 +32,25 @@ const prezzoCard = p => barr(p) + (variabile(p) ? 'da ' : '') + fmt(p.prezzo);
    ============================================================ */
 const T = {
 
+  ribelle: {
+    titolo: 'Babbo Natale Ribelle Luminoso da parete — Doni di Natale',
+    meta: "Il Babbo Natale da parete con le mani luminose che saluta i vicini… a modo suo. Luce calda, si appende in un attimo su porta, balcone o in casa. Spedizione gratuita.",
+    badge: 'IL PIÙ IRRIVERENTE DEL NATALE 😂',
+    sub: "Barba bianca, guance rosse e due mani luminose che fanno il gesto più famoso del mondo. Il Babbo Natale per chi ha un vicino un po' antipatico, o un senso dell'umorismo un po' cattivo.",
+    chips: ['💡 Mani luminose', '🏠 Da appendere', '😂 Regalo che fa ridere'],
+    blocchi: [
+      ['img/ribelle-1.jpg', '', 'Saluta i vicini a modo suo', "Di giorno è un Babbo Natale come tanti. Quando si accende, le due mani si illuminano di giallo caldo e il messaggio arriva forte e chiaro a chiunque passi davanti a casa."],
+      ['img/ribelle-2.jpg', '', 'Luce calda, effetto assicurato', "Le mani diffondono una luce calda che si vede benissimo di sera: accanto alla porta, sul balcone o sulla mensola del salotto."],
+      ['img/ribelle-1.jpg', '', 'Si appende in un attimo', "Dietro ha il gancio per appenderlo alla parete: basta un chiodo o un gancetto e in un minuto è al suo posto."],
+      ['img/ribelle-2.jpg', '', "Il regalo che fa ridere tutta la tavolata", "Secret Santa, amico con l'umorismo nero, collega da prendere in giro: lo scarta, guarda le mani e scoppia a ridere. Garantito."]
+    ],
+    faq: [
+      ['Si può mettere all\'esterno?', 'È pensato per porta, portico, balcone o interni. All\'aperto meglio metterlo al riparo da pioggia diretta.'],
+      ['Come si appende?', 'Ha il foro per il gancio sul retro: basta un chiodo o un gancetto adesivo.'],
+      ['Posso prenderne più di uno?', `Sì: 2 pezzi -${S2}%, 3 o più -${S3}%, anche mischiando prodotti diversi.`]
+    ]
+  },
+
   copri: {
     titolo: 'Copridivano Natalizio Trapuntato con Babbo e Mamma Natale — Doni di Natale',
     meta: "Il copridivano trapuntato di Natale con Babbo Natale e Mamma Natale, stelle, agrifoglio e tartan rosso. Dalla poltrona al 4 posti. Spedizione gratuita in Italia.",
@@ -316,7 +335,7 @@ ${ANALYTICS}
 /* ---------- homepage / catalogo ---------- */
 function homepage() {
   const min = Math.min(...C.visibili.map(id => C.prodotti[id].prezzo));
-  const etichette = { copri: '🎄 SALOTTO', olo: '✨ GIARDINO', falo: '🔥 ATMOSFERA', stampa: '🎁 DA REGALARE' };
+  const etichette = { ribelle: '😂 NOVITÀ', copri: '🎄 SALOTTO', olo: '✨ GIARDINO', falo: '🔥 ATMOSFERA', stampa: '🎁 DA REGALARE' };
   return `${head({ titolo: 'Doni di Natale — Decorazioni e idee regalo che fanno la magia del Natale', meta: `${C.visibili.map((id, i) => i ? C.prodotti[id].breve.toLowerCase() : C.prodotti[id].breve).join(', ')}: decorazioni e idee regalo di Natale. Spedizione gratuita in Italia, 2 pezzi -${S2}% e 3 o più -${S3}%.`, url: SITO + '/', og: 'img/anteprima.jpg', emoji: '🎄', tipo: 'website' })}
 <body>
 

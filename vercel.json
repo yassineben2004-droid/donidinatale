@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/babbo-natale-ribelle",
+      "destination": "/babbo-natale-ribelle.html"
+    },
+    {
       "source": "/copridivano-natalizio",
       "destination": "/copridivano-natalizio.html"
     },
