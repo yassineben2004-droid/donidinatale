@@ -25,7 +25,7 @@ const CATALOGO = {
       nome: 'Babbo Natale Ribelle Luminoso',
       breve: 'Babbo Natale ribelle',
       pagina: 'babbo-natale-ribelle.html',
-      prezzo: 2990,
+      prezzo: 4490,
       emoji: '🎅',
       accento: '#b3261e',
       unita: ['Babbo Natale', 'Babbi Natale'],

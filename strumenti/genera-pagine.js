@@ -134,7 +134,7 @@ const T = {
 
 /* domande uguali per tutti i prodotti */
 const FAQ_COMUNI = [
-  ['Arriva in tempo per Natale?', 'Preparazione dell\'ordine in 1-2 giorni lavorativi, poi 7-12 giorni lavorativi per la consegna in Italia. Per riceverlo prima di Natale ordina <b>entro il 2 dicembre</b>. Ricevi il codice di tracciamento via email appena il pacco parte.'],
+  ['Quanto ci mette ad arrivare?', 'Preparazione dell\'ordine in 1-2 giorni lavorativi, poi 7-12 giorni lavorativi per la consegna in Italia. Ricevi il codice di tracciamento via email appena il pacco parte.'],
   ['Come funziona lo sconto pacco regalo?', `Più pezzi metti nel carrello, più risparmi su tutto: 2 pezzi -${S2}%, 3 o più -${S3}%. Vale anche mischiando prodotti diversi, per esempio un copridivano e un diffusore falò.`],
   ['Resi e rimborsi', 'Il diritto di recesso si esercita entro 14 giorni dalla consegna. Le spese di restituzione sono a carico del cliente e il rimborso avviene dopo che abbiamo ricevuto e controllato il prodotto. Condizioni complete in <a href="spedizioni.html#recesso">Spedizioni e resi</a>.']
 ];
@@ -269,8 +269,6 @@ ${TOPBAR}
 
       ${etichettaOpz}<div id="pezzi"></div>
 
-      <div class="natale" id="natale" hidden>🎄 <span>Ordina entro <b id="natale-data"></b> per riceverlo prima di Natale</span></div>
-
       <button class="cta" id="compra" type="button">Aggiungi al carrello</button>
 
       <div class="fiducia">
@@ -376,7 +374,7 @@ ${TOPBAR}
       <div><span class="em">🛒</span><b>Mischia come vuoi</b>Il copridivano per casa tua, il falò per la mamma, la stampante per i nonni: lo sconto vale su tutto il carrello.</div>
       <div><span class="em">🎁</span><b>2 pezzi -${S2}%, 3+ -${S3}%</b>Lo sconto si applica da solo nel carrello, senza codici.</div>
       <div><span class="em">🚚</span><b>Spedizione gratuita</b>In tutta Italia, con codice di tracciamento via email.</div>
-      <div><span class="em">🎄</span><b>In tempo per Natale</b>Ordina entro il 2 dicembre per riceverlo prima del 25.</div>
+      <div><span class="em">💬</span><b>Assistenza in italiano</b>Scrivici quando vuoi, ti risponde una persona vera.</div>
     </div>
   </div>
 </section>
