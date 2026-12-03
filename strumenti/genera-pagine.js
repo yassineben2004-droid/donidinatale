@@ -134,7 +134,7 @@ const T = {
 
 /* domande uguali per tutti i prodotti */
 const FAQ_COMUNI = [
-  ['Quanto ci mette ad arrivare?', 'Preparazione dell\'ordine in 1-2 giorni lavorativi, poi 7-12 giorni lavorativi per la consegna in Italia. Ricevi il codice di tracciamento via email appena il pacco parte.'],
+  ['Quanto ci vorrà per il mio pacco?', 'La consegna richiede indicativamente 7-12 giorni lavorativi, più 1-2 giorni di preparazione dell\'ordine. Ricevi il codice di tracciamento via email appena il pacco parte.'],
   ['Come funziona lo sconto pacco regalo?', `Più pezzi metti nel carrello, più risparmi su tutto: 2 pezzi -${S2}%, 3 o più -${S3}%. Vale anche mischiando prodotti diversi, per esempio un copridivano e un diffusore falò.`],
   ['Resi e rimborsi', 'Il diritto di recesso si esercita entro 14 giorni dalla consegna. Le spese di restituzione sono a carico del cliente e il rimborso avviene dopo che abbiamo ricevuto e controllato il prodotto. Condizioni complete in <a href="spedizioni.html#recesso">Spedizioni e resi</a>.']
 ];
@@ -310,7 +310,7 @@ ${tabella}
 <section class="wrap faq">
   <h2>Domande frequenti</h2>
   ${ORNAMENTO}
-${faq.map(([q, a], i) => `  <details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+${faq.map(([q, a], i) => `  <details${i || q.startsWith('Quanto ci vorrà') ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
 </section>
 
 ${FOOTER}
@@ -348,7 +348,6 @@ ${TOPBAR}
     <h1>I regali che fanno la <em>magia</em> del Natale</h1>
     <p>Decorazioni, luci e idee regalo scelte una per una: quelle che fanno dire «ma dove l'hai trovato?». Spedizione gratuita in tutta Italia.</p>
     <a class="cta" href="#regali">Scopri i regali</a>
-    <div><div class="countdown" id="countdown" hidden>🎅 <span><b id="giorni"></b> giorni a Natale</span></div></div>
     <div class="bundle-box">
       <div><b>${fmt(min).replace(' €', '€')}</b>a partire da</div>
       <div><b>-${S2}%</b>con 2 pezzi</div>
@@ -390,20 +389,12 @@ ${TOPBAR}
 <section class="wrap faq">
   <h2>Domande frequenti</h2>
   ${ORNAMENTO}
-${FAQ_COMUNI.map(([q, a], i) => `  <details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+${FAQ_COMUNI.map(([q, a], i) => `  <details${i || q.startsWith('Quanto ci vorrà') ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
   <details><summary>Posso scriverti prima di ordinare?</summary><p>Certo: scrivici a <a href="mailto:${EMAIL}">${EMAIL}</a> o in DM su Instagram, ti risponde una persona vera.</p></details>
 </section>
 
 ${FOOTER}
 
-<script>
-// conto alla rovescia per Natale (sparisce dal 25 dicembre)
-(function () {
-  var oggi = new Date(), natale = new Date(oggi.getFullYear(), 11, 25);
-  var g = Math.ceil((natale - oggi) / 864e5);
-  if (g > 0 && g < 60) { document.getElementById('giorni').textContent = g; document.getElementById('countdown').hidden = false; }
-})();
-</script>
 <script src="catalogo.js"></script>
 <script src="carrello.js"></script>
 ${ANALYTICS}

@@ -35,7 +35,6 @@
     <h1>I regali che fanno la <em>magia</em> del Natale</h1>
     <p>Decorazioni, luci e idee regalo scelte una per una: quelle che fanno dire «ma dove l'hai trovato?». Spedizione gratuita in tutta Italia.</p>
     <a class="cta" href="#regali">Scopri i regali</a>
-    <div><div class="countdown" id="countdown" hidden>🎅 <span><b id="giorni"></b> giorni a Natale</span></div></div>
     <div class="bundle-box">
       <div><b>34,90€</b>a partire da</div>
       <div><b>-10%</b>con 2 pezzi</div>
@@ -92,7 +91,7 @@
 <section class="wrap faq">
   <h2>Domande frequenti</h2>
   <div class="ornamento">✦</div>
-  <details open><summary>Quanto ci mette ad arrivare?</summary><p>Preparazione dell'ordine in 1-2 giorni lavorativi, poi 7-12 giorni lavorativi per la consegna in Italia. Ricevi il codice di tracciamento via email appena il pacco parte.</p></details>
+  <details><summary>Quanto ci vorrà per il mio pacco?</summary><p>La consegna richiede indicativamente 7-12 giorni lavorativi, più 1-2 giorni di preparazione dell'ordine. Ricevi il codice di tracciamento via email appena il pacco parte.</p></details>
   <details><summary>Come funziona lo sconto pacco regalo?</summary><p>Più pezzi metti nel carrello, più risparmi su tutto: 2 pezzi -10%, 3 o più -15%. Vale anche mischiando prodotti diversi, per esempio un copridivano e un diffusore falò.</p></details>
   <details><summary>Resi e rimborsi</summary><p>Il diritto di recesso si esercita entro 14 giorni dalla consegna. Le spese di restituzione sono a carico del cliente e il rimborso avviene dopo che abbiamo ricevuto e controllato il prodotto. Condizioni complete in <a href="spedizioni.html#recesso">Spedizioni e resi</a>.</p></details>
   <details><summary>Posso scriverti prima di ordinare?</summary><p>Certo: scrivici a <a href="mailto:info@donidinatale.it">info@donidinatale.it</a> o in DM su Instagram, ti risponde una persona vera.</p></details>
@@ -114,14 +113,6 @@
   </div>
 </footer>
 
-<script>
-// conto alla rovescia per Natale (sparisce dal 25 dicembre)
-(function () {
-  var oggi = new Date(), natale = new Date(oggi.getFullYear(), 11, 25);
-  var g = Math.ceil((natale - oggi) / 864e5);
-  if (g > 0 && g < 60) { document.getElementById('giorni').textContent = g; document.getElementById('countdown').hidden = false; }
-})();
-</script>
 <script src="catalogo.js"></script>
 <script src="carrello.js"></script>
 <!-- Vercel Web Analytics: visite e acquisti, senza cookie -->
